@@ -68,9 +68,9 @@ function predict(text: string): Omit<Entry, "id" | "created_at"> {
   const total = Math.max(1, Object.values(scores).reduce((a,b)=>a+b,0));
   const confidence = Math.min(99, Math.round(40 + (max / total) * 60));
   const stressBase = scores.Anxiety * 18 + scores.Sad * 8 + scores.Angry * 10 + scores["High Risk"] * 20;
-  const stress = Math.min(99, Math.max(8, stressBase + (emotion === "Happy" ? -10 : 12)));
+  const stress = Math.min(99, Math.max(8, stressBase + ((emotion as Emotion) === "Happy" ? -10 : 12)));
   const riskBase = scores["High Risk"] * 30 + scores.Sad * 6 + scores.Anxiety * 5;
-  const risk = Math.min(99, Math.max(4, emotion === "High Risk" ? Math.max(70, riskBase) : riskBase));
+  const risk = Math.min(99, Math.max(4, (emotion as Emotion) === "High Risk" ? Math.max(70, riskBase) : riskBase));
 
   const summaries: Record<Emotion, string> = {
     Happy: "Positive affect detected. Your language signals optimism and emotional balance — keep nurturing the rituals that got you here.",
