@@ -14,7 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chat_history: {
+        Row: {
+          confidence: number
+          created_at: string
+          emotion: string
+          id: string
+          risk: number
+          stress: number
+          summary: string
+          text: string
+          user_id: string
+        }
+        Insert: {
+          confidence: number
+          created_at?: string
+          emotion: string
+          id?: string
+          risk: number
+          stress: number
+          summary: string
+          text: string
+          user_id: string
+        }
+        Update: {
+          confidence?: number
+          created_at?: string
+          emotion?: string
+          id?: string
+          risk?: number
+          stress?: number
+          summary?: string
+          text?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
